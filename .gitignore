@@ -1,0 +1,21 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.vs/
+*.vscode/
+
+## Secrets
+appsettings.Development.json
+appsettings.Production.json
+*.env
+
+## OS
+.DS_Store
+Thumbs.db
+
+## IDE
+.idea/
+*.swp
+*.md

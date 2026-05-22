@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: unilms-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    region: frankfurt  # closest to Egypt
+    plan: free
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ConnectionStrings__DefaultConnection
+        sync: false  # Set manually in Render dashboard
+      - key: Supabase__Url
+        sync: false
+      - key: Supabase__AnonKey
+        sync: false
+      - key: Supabase__ServiceRoleKey
+        sync: false
+      - key: Jwt__Secret
+        sync: false
+      - key: Jwt__Issuer
+        value: UniLMS.API
+      - key: Jwt__Audience
+        value: UniLMS.Client
+      - key: Email__SmtpHost
+        value: smtp.gmail.com
+      - key: Email__SmtpPort
+        value: "587"
+      - key: Email__SmtpUser
+        sync: false
+      - key: Email__SmtpPass
+        sync: false
+      - key: Email__SenderName
+        value: UniLMS
+      - key: Email__SenderEmail
+        sync: false
+      - key: AiService__BaseUrl
+        sync: false
+      - key: Seed__AdminEmail
+        sync: false
+      - key: Seed__AdminPassword
+        sync: false
